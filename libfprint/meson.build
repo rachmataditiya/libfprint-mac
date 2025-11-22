@@ -282,7 +282,12 @@ if meson.version().version_compare('>=1.4')
 else
     mapfile_path = meson.project_source_root() / '@0@'.format(mapfile)
 endif
-vflag = '-Wl,--version-script,@0@'.format(mapfile_path)
+
+if host_machine.system() == 'darwin'
+    vflag = []
+else
+    vflag = ['-Wl,--version-script,@0@'.format(mapfile_path)]
+endif
 
 libfprint = shared_library(versioned_libname.split('lib')[1],
     sources: [
